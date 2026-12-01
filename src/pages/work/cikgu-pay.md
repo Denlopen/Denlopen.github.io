@@ -9,12 +9,13 @@ Private tutors bill parents every month, often with a lesson summary for each st
 
 ## What I built
 
-A small Windows app that makes monthly invoices and lesson summaries as PDFs and tracks who has paid. It is used every month by a working tutor and has shipped **5 releases**.
+A small Windows app that makes monthly invoices and lesson summaries as PDFs and tracks who has paid. It is used every month by a working tutor and has shipped **7 releases**; version 1.6 was a full redesign of the interface.
 
-- A **This month** screen with one line per student: what's due and its status (*Not started*, *Late*, *Draft*, *Sent · not paid*, *Paid*).
-- A **Waiting for payment** list with the total owed and one-click **Mark paid**.
-- Three billing styles per student, including invoices filled in from a weekly schedule, and a combined invoice for siblings whose parents pay together.
-- A live A4 preview that matches the PDF exactly, with automatic week numbers, totals and invoice numbers.
+- A **This month** screen with one line per student: what's due, late ones first, a small calendar of that month's lessons and one status dot (to do, draft, waiting for payment, paid).
+- **Waiting for payment** and **Paid this month** lists with totals and one-click **Mark paid**.
+- An invoice editor that shows the month as a **timetable**: each lesson is a coloured subject block on its day, and clicking an empty day adds a lesson on that date.
+- Three billing styles per student, and a combined invoice for siblings whose parents pay together.
+- A live A4 preview that matches the PDF exactly, a full-size view to read it before sending, and a ready-to-paste WhatsApp message.
 
 ## Safeguards
 

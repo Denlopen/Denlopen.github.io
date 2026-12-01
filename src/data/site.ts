@@ -50,7 +50,7 @@ export const projects: Project[] = [
     hue: 'peach',
     name: 'Cikgu Pay',
     claim: "Invoices that are checked before they're sent.",
-    figure: '5',
+    figure: '7',
     figureLabel: 'releases of billing software a working tutor uses every month',
     summary:
       'A Windows app for private tutors that makes PDF invoices and lesson summaries and tracks who has paid. It checks every invoice before saving, backs up daily, and runs a self-test that exports PDFs and re-checks the totals.',
