@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+# impeccable runtime folders ignore themselves; sketches/previews are working material
+.impeccable/sketches/
+.impeccable/questions/

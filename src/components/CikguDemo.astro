@@ -1,0 +1,45 @@
+---
+// Real Cikgu Pay demo recording (synthetic demo data: "Student A", "Cikgu Demo").
+---
+<figure class="demo">
+  <div class="frame">
+    <video
+      src="/media/cikgu-pay-demo.mp4"
+      poster="/media/cikgu-pay-poster.webp"
+      muted
+      loop
+      playsinline
+      preload="none"
+      width="1280"
+      height="800"
+      aria-label="Cikgu Pay demo: setting up, creating an invoice with a lesson summary, and saving it as a PDF"
+      data-autoplay
+    ></video>
+    <button class="toggle" type="button" aria-label="Play demo" data-video-toggle>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <figcaption>The real app, recorded with demo data: create an invoice, check it, save the PDF.</figcaption>
+</figure>
+
+<style>
+  .demo { margin: 0; }
+  .frame { position: relative; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 24px 48px -24px rgba(122, 52, 21, .35), 0 0 0 1px rgba(122, 52, 21, .08); }
+  video { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .toggle {
+    position: absolute; right: 14px; top: 14px;
+    width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center;
+    background: rgba(29, 29, 31, .72); color: #fff;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: background-color .2s var(--ease-out), transform .2s var(--ease-out);
+  }
+  .toggle:hover { background: rgba(29, 29, 31, .9); }
+  .toggle:active { transform: scale(.94); }
+  .toggle svg { width: 18px; height: 18px; }
+  .i-pause { display: none; }
+  :global(.playing) .i-pause { display: block; }
+  :global(.playing) .i-play { display: none; }
+  figcaption { margin-top: 14px; font-size: 14px; color: var(--peach-deep); }
+</style>

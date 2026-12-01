@@ -1,0 +1,94 @@
+---
+import Base from './Base.astro';
+import Icon from '../components/Icon.astro';
+import FraudChart from '../components/FraudChart.astro';
+import CikguDemo from '../components/CikguDemo.astro';
+import SiftrFlow from '../components/SiftrFlow.astro';
+import SpeedChart from '../components/SpeedChart.astro';
+import { projects, mailto, person } from '../data/site';
+
+const { frontmatter } = Astro.props;
+const i = projects.findIndex((p) => p.slug === frontmatter.slug);
+const p = projects[i];
+const next = projects[(i + 1) % projects.length];
+const visuals = { 'fraud-detection': FraudChart, 'cikgu-pay': CikguDemo, siftr: SiftrFlow, 'llm-server': SpeedChart } as const;
+const Visual = visuals[p.slug as keyof typeof visuals];
+---
+<Base title={`${p.name} · ${person.name}`} description={p.summary}>
+  <article class={`cs hue-${p.hue}`}>
+    <header class="cs-head">
+      <a class="back" href="/#work"><Icon name="back" />All work</a>
+      <h1>{p.name}</h1>
+      <p class="claim">{p.claim}</p>
+      <dl class="facts">
+        <div><dt>Result</dt><dd><span class="num">{p.figure}</span> {p.figureLabel}</dd></div>
+        <div><dt>Built with</dt><dd>{p.stack}</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+      <div class="visual"><Visual /></div>
+    </header>
+    <div class="prose">
+      <slot />
+      <p class="repo"><a class="btn" href={p.repo}>View the code on GitHub<Icon name="external" /></a></p>
+    </div>
+    <nav class="next" aria-label="Next project">
+      <a href={`/work/${next.slug}/`} class={`next-card hue-${next.hue}`}>
+        <span class="next-k">Next project</span>
+        <span class="next-name">{next.name}</span>
+        <span class="next-claim">{next.claim}</span>
+        <Icon name="arrow" class="next-arrow" />
+      </a>
+      <p class="hire">Hiring for August 2027? <a class="text-link" href={mailto}>Email me<Icon name="chevron" /></a></p>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .cs { --bg: var(--mint); --deep: var(--mint-deep); }
+  .hue-peach { --bg: var(--peach); --deep: var(--peach-deep); }
+  .hue-lilac { --bg: var(--lilac); --deep: var(--lilac-deep); }
+  .hue-sky { --bg: var(--sky); --deep: var(--sky-deep); }
+  .hue-mint { --bg: var(--mint); --deep: var(--mint-deep); }
+
+  .cs-head { background: var(--bg); padding: clamp(40px, 7vh, 72px) var(--pad-x) clamp(56px, 9vh, 96px); }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--deep); }
+  .back:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .back :global(svg) { width: 16px; height: 16px; }
+  h1 { margin-top: clamp(32px, 6vh, 56px); font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -0.04em; max-width: 16ch; }
+  .claim { margin-top: 16px; font-size: clamp(1.25rem, 2.2vw, 1.75rem); color: var(--deep); font-weight: 500; letter-spacing: -0.012em; max-width: 30ch; line-height: 1.3; }
+  .facts { display: grid; grid-template-columns: 2fr 1.4fr .6fr; gap: 24px 40px; margin-top: 48px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--deep) 18%, transparent); }
+  .facts dt { font-size: 14px; color: var(--deep); }
+  .facts dd { margin-top: 4px; font-size: 17px; line-height: 1.45; }
+  .facts .num { font-weight: 700; }
+  .visual { margin-top: clamp(40px, 6vh, 64px); max-width: 880px; }
+
+  .prose { max-width: 68ch; margin: 0 auto; padding: clamp(64px, 10vh, 112px) 20px clamp(48px, 8vh, 88px); }
+  .prose :global(h2) { font-size: clamp(1.6rem, 2.6vw, 2.1rem); letter-spacing: -0.03em; line-height: 1.15; margin: 56px 0 14px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p), .prose :global(li) { font-size: 18px; line-height: 1.65; color: var(--ink-2); }
+  .prose :global(p + p) { margin-top: 14px; }
+  .prose :global(ul), .prose :global(ol) { margin: 14px 0 0 1.2em; display: grid; gap: 8px; }
+  .prose :global(strong) { color: var(--ink); font-weight: 600; }
+  .prose :global(code) { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .88em; background: var(--bg); color: var(--deep); padding: .1em .35em; border-radius: 6px; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .prose :global(th) { text-align: left; font-weight: 600; font-size: 14px; color: var(--deep); padding: 10px 12px 10px 0; border-bottom: 1.5px solid color-mix(in srgb, var(--deep) 35%, transparent); }
+  .prose :global(td) { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+  .prose :global(td strong) { color: var(--ink); }
+  .prose :global(a:not(.btn)) { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .repo { margin-top: 48px !important; }
+
+  .next { padding: 0 var(--pad-x) clamp(72px, 10vh, 112px); max-width: 1100px; margin: 0 auto; }
+  .next-card { position: relative; display: grid; gap: 6px; padding: clamp(28px, 4vw, 44px); border-radius: var(--radius-l); background: var(--bg); transition: transform .3s var(--ease-out); }
+  .next-card:hover { transform: translateY(-2px); }
+  .next-k { font-size: 14px; color: var(--deep); }
+  .next-name { font-size: clamp(1.75rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
+  .next-claim { font-size: 17px; color: var(--deep); }
+  .next-card :global(.next-arrow) { position: absolute; right: clamp(24px, 4vw, 44px); top: 50%; width: 28px; height: 28px; translate: 0 -50%; color: var(--deep); transition: transform .3s var(--ease-out); }
+  .next-card:hover :global(.next-arrow) { transform: translateX(4px); }
+  .hire { margin-top: 28px; text-align: center; font-size: 17px; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .facts { grid-template-columns: 1fr; }
+    .next-card { padding-right: 64px; }
+  }
+</style>
