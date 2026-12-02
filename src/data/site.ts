@@ -4,7 +4,7 @@
 export const person = {
   name: 'Ahmad Danish Farhan',
   fullName: 'Ahmad Danish Farhan Ahmad Zawani',
-  email: 'danishfaz5@gmail.com',
+  email: 'danishfarhan@atomic.io',
   linkedin: 'https://www.linkedin.com/in/ahmad-danish-farhan',
   github: 'https://github.com/Denlopen',
   resume: '/files/Ahmad_Danish_Farhan_Resume.pdf',

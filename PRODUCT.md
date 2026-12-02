@@ -31,7 +31,7 @@ Visitors read on desktop between other candidates, or on a phone from LinkedIn. 
 ## Capabilities and Constraints
 
 - Structure: one main page plus one short case-study page per project (4 total).
-- Public contact: email (danishfaz5@gmail.com), LinkedIn (linkedin.com/in/ahmad-danish-farhan), GitHub (github.com/Denlopen). Phone number must NOT appear on the site.
+- Public contact: email (danishfarhan@atomic.io), LinkedIn (linkedin.com/in/ahmad-danish-farhan), GitHub (github.com/Denlopen). Phone number must NOT appear on the site.
 - Location may be stated as Bangi, Selangor, Malaysia.
 - Additional personal content (interests, photo, goals) deferred; do not invent it.
 
