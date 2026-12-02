@@ -151,28 +151,39 @@ const visuals = {
   .why strong { font-weight: 600; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; }
 
-  /* Proof first: the chart is the argument, so it takes the leading column. */
-  .layout-visual-first { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: 'visual copy'; }
-
-  /* Header above a wide visual: name and number on the left, the account on the right. */
+  /* Header above a wide visual. */
   .layout-showcase, .layout-track {
     grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'visual';
-    row-gap: clamp(40px, 6vh, 64px);
+    row-gap: clamp(40px, 6vh, 56px);
   }
-  .layout-showcase .copy, .layout-track .copy {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(32px, 6vw, 96px); align-items: end;
-  }
-  .layout-showcase .detail, .layout-track .detail { margin-top: 0; }
 
-  /* Showcase: the demo is the most persuasive object on the page, so it gets the room. */
-  .layout-showcase { justify-items: stretch; }
-  .layout-showcase > * { width: 100%; max-width: 1200px; justify-self: center; }
+  /* Track: name and number left, the account right, both starting on the heading's line. */
+  .layout-track .copy {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px); align-items: start;
+  }
+  .layout-track .detail { margin-top: 0; padding-top: 6px; }
+
+  /* Showcase: the one centred moment on the page, like a product reveal:
+     name, claim and number over the demo, with the account underneath it. */
+  .layout-showcase { grid-template-areas: 'copy' 'visual' 'detail'; justify-items: center; text-align: center; }
+  .layout-showcase .copy { display: contents; }
+  .layout-showcase .lead { grid-area: copy; max-width: 760px; }
+  .layout-showcase .detail { grid-area: detail; margin-top: 0; max-width: 62ch; }
+  .layout-showcase .claim,
+  .layout-showcase .figure-label,
+  .layout-showcase .summary,
+  .layout-showcase .why { margin-inline: auto; }
+  .layout-showcase .figure { margin-top: clamp(20px, 3vh, 32px); }
+  .layout-showcase .links { justify-content: center; }
+  .layout-showcase .visual { width: 100%; max-width: 880px; }
 
   @media (max-width: 900px) {
-    .project,
-    .layout-visual-first { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'visual'; }
-    .layout-showcase .copy, .layout-track .copy { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .project { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'visual'; }
+    .layout-showcase { grid-template-areas: 'copy' 'visual' 'detail'; justify-items: stretch; text-align: left; }
+    .layout-showcase .claim, .layout-showcase .figure-label, .layout-showcase .summary, .layout-showcase .why { margin-inline: 0; }
+    .layout-showcase .links { justify-content: flex-start; }
+    .layout-track .copy { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   }
 
   /* About */

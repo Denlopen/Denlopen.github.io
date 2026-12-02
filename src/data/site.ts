@@ -18,10 +18,10 @@ export const mailto = `mailto:${person.email}?subject=${encodeURIComponent('Inte
 
 export type Hue = 'mint' | 'peach' | 'lilac' | 'sky';
 
-// How a project's section is composed on the homepage, chosen from what its visual needs:
-// 'visual-first' = proof chart leads; 'showcase' = wide media under a header;
-// 'track' = a horizontal process under a header; 'split' = copy left, visual right.
-export type Layout = 'visual-first' | 'showcase' | 'track' | 'split';
+// How a project's section is composed on the homepage. Every heading shares one left edge except the
+// single centred showcase. 'split' = copy left, visual right; 'showcase' = centred header over the demo;
+// 'track' = header (copy | detail, top-aligned) over a horizontal process.
+export type Layout = 'showcase' | 'track' | 'split';
 
 export interface Project {
   slug: string;
@@ -40,7 +40,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'fraud-detection',
-    layout: 'visual-first',
+    layout: 'split',
     hue: 'mint',
     name: 'Credit card fraud detection',
     claim: 'Catches fraud without blocking real customers.',

@@ -170,12 +170,11 @@ Mona Sans is a single variable font spanning weight 100–900. The system uses o
 A fluid container with horizontal padding constrained by `--pad-x` (`clamp(20px, 7vw, 112px)`). Vertical rhythm uses clamp-based paddings for section spacing — hero uses `clamp(56px, 10vh, 120px)`, project sections use `clamp(72px, 11vh, 128px)`. The nav is fixed at 56px height.
 
 ### Desktop (≥900px)
-- Project sections: the composition follows what each project's visual needs, set by `layout` in `src/data/site.ts`:
-  - `visual-first` (fraud): visual left, copy right (`1.05fr 1fr`), because the chart is the argument.
-  - `showcase` (Cikgu Pay): a two-column header (name + figure | summary + links, bottom-aligned), then the demo video full width, capped at 1200px.
-  - `track` (siftr): the same header, then the pipeline as a left-to-right track (container query at 960px; vertical below that, including on the case study).
-  - `split` (LLM server): copy left, visual right (`1fr 1.05fr`).
-  - Never put two adjacent projects in the same composition.
+- Project sections: every heading shares one left edge, except a single centred showcase. Set by `layout` in `src/data/site.ts`:
+  - `split` (fraud, LLM server): copy left, visual right (`1fr 1.05fr`).
+  - `showcase` (Cikgu Pay): the one centred moment, like a product reveal: name, claim and number centred over the demo video (max 880px), with the description and links centred underneath.
+  - `track` (siftr): header with copy left and description right (both top-aligned to the heading), then the pipeline as a left-to-right track (container query at 960px; vertical below that, including on the case study).
+  - Calm beats variety: the user rejected a version with a mirrored (visual-left) section, a 1200px video and bottom-aligned header text as "odd". Keep the left reading axis and only one centred section.
 - Proof row: flex wrap with 28–80px gaps
 - Highlights / Skills: 4-column grid
 - Facts row: 3-column grid (`2fr 1.4fr 0.6fr`)
