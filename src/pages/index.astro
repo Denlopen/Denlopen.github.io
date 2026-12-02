@@ -34,18 +34,22 @@ const visuals = {
     {projects.map((p) => {
       const Visual = visuals[p.slug as keyof typeof visuals];
       return (
-        <section class={`project hue-${p.hue}`} aria-labelledby={`${p.slug}-title`}>
+        <section class={`project hue-${p.hue} layout-${p.layout}`} aria-labelledby={`${p.slug}-title`}>
           <div class="copy">
-            <h2 id={`${p.slug}-title`}>{p.name}</h2>
-            <p class="claim">{p.claim}</p>
-            <p class="figure"><span class="num">{p.figure}</span></p>
-            <p class="figure-label">{p.figureLabel}</p>
-            <p class="summary">{p.summary}</p>
-            <p class="why"><strong>Why it matters:</strong> {p.why}</p>
-            <p class="links">
-              <a class="text-link" href={`/work/${p.slug}/`}>Read the case study<Icon name="chevron" /></a>
-              <a class="text-link" href={p.repo}>Code on GitHub<Icon name="external" /></a>
-            </p>
+            <div class="lead">
+              <h2 id={`${p.slug}-title`}>{p.name}</h2>
+              <p class="claim">{p.claim}</p>
+              <p class="figure"><span class="num">{p.figure}</span></p>
+              <p class="figure-label">{p.figureLabel}</p>
+            </div>
+            <div class="detail">
+              <p class="summary">{p.summary}</p>
+              <p class="why"><strong>Why it matters:</strong> {p.why}</p>
+              <p class="links">
+                <a class="text-link" href={`/work/${p.slug}/`}>Read the case study<Icon name="chevron" /></a>
+                <a class="text-link" href={p.repo}>Code on GitHub<Icon name="external" /></a>
+              </p>
+            </div>
           </div>
           <div class="visual"><Visual /></div>
         </section>
@@ -124,25 +128,52 @@ const visuals = {
   .proof dd { font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
   .proof dt { font-size: 15px; color: var(--muted); }
 
-  /* Projects */
+  /* Projects: one pastel field each; the composition follows what the visual needs. */
   .project {
     --bg: var(--mint); --deep: var(--mint-deep);
     background: var(--bg);
     padding: clamp(72px, 11vh, 128px) var(--pad-x);
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: 'copy visual';
     gap: clamp(40px, 6vw, 96px); align-items: center;
   }
+  .copy { grid-area: copy; }
+  .visual { grid-area: visual; min-width: 0; }
   .hue-peach { --bg: var(--peach); --deep: var(--peach-deep); }
   .hue-lilac { --bg: var(--lilac); --deep: var(--lilac-deep); }
   .hue-sky { --bg: var(--sky); --deep: var(--sky-deep); }
   .project h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -0.035em; }
-  .claim { margin-top: 10px; font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.3; color: var(--deep); font-weight: 500; letter-spacing: -0.01em; }
+  .claim { margin-top: 10px; max-width: 30ch; font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.3; color: var(--deep); font-weight: 500; letter-spacing: -0.01em; }
   .figure { margin-top: clamp(28px, 4vh, 44px); font-size: clamp(5rem, 11vw, 8.5rem); font-weight: 700; line-height: .85; letter-spacing: -0.04em; }
   .figure-label { margin-top: 12px; max-width: 34ch; font-size: 17px; line-height: 1.4; color: var(--deep); }
-  .summary { margin-top: 28px; max-width: 52ch; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+  .detail { margin-top: 28px; }
+  .summary { max-width: 52ch; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
   .why { margin-top: 16px; max-width: 52ch; font-size: 16px; color: var(--deep); }
   .why strong { font-weight: 600; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; }
+
+  /* Proof first: the chart is the argument, so it takes the leading column. */
+  .layout-visual-first { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: 'visual copy'; }
+
+  /* Header above a wide visual: name and number on the left, the account on the right. */
+  .layout-showcase, .layout-track {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'visual';
+    row-gap: clamp(40px, 6vh, 64px);
+  }
+  .layout-showcase .copy, .layout-track .copy {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px); align-items: end;
+  }
+  .layout-showcase .detail, .layout-track .detail { margin-top: 0; }
+
+  /* Showcase: the demo is the most persuasive object on the page, so it gets the room. */
+  .layout-showcase { justify-items: stretch; }
+  .layout-showcase > * { width: 100%; max-width: 1200px; justify-self: center; }
+
+  @media (max-width: 900px) {
+    .project,
+    .layout-visual-first { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'copy' 'visual'; }
+    .layout-showcase .copy, .layout-track .copy { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  }
 
   /* About */
   .about { padding: clamp(88px, 13vh, 144px) var(--pad-x) clamp(72px, 10vh, 120px); }
@@ -169,7 +200,6 @@ const visuals = {
   .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
 
   @media (max-width: 900px) {
-    .project { grid-template-columns: 1fr; }
     .highlights, .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 480px) {

@@ -170,13 +170,18 @@ Mona Sans is a single variable font spanning weight 100–900. The system uses o
 A fluid container with horizontal padding constrained by `--pad-x` (`clamp(20px, 7vw, 112px)`). Vertical rhythm uses clamp-based paddings for section spacing — hero uses `clamp(56px, 10vh, 120px)`, project sections use `clamp(72px, 11vh, 128px)`. The nav is fixed at 56px height.
 
 ### Desktop (≥900px)
-- Project sections: two-column grid (`1fr 1.05fr`) — copy on left, visual on right
+- Project sections: the composition follows what each project's visual needs, set by `layout` in `src/data/site.ts`:
+  - `visual-first` (fraud): visual left, copy right (`1.05fr 1fr`), because the chart is the argument.
+  - `showcase` (Cikgu Pay): a two-column header (name + figure | summary + links, bottom-aligned), then the demo video full width, capped at 1200px.
+  - `track` (siftr): the same header, then the pipeline as a left-to-right track (container query at 960px; vertical below that, including on the case study).
+  - `split` (LLM server): copy left, visual right (`1fr 1.05fr`).
+  - Never put two adjacent projects in the same composition.
 - Proof row: flex wrap with 28–80px gaps
 - Highlights / Skills: 4-column grid
 - Facts row: 3-column grid (`2fr 1.4fr 0.6fr`)
 
 ### Tablet (≤900px)
-- Project sections: single column, stacked
+- Project sections: single column, copy first then visual (every layout)
 - Highlights / Skills: 2-column grid
 - Nav: logo + actions only (nav links hidden)
 
