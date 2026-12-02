@@ -1,7 +1,5 @@
 ---
 // siftr's real pipeline, from the project README.
-// Vertical list in narrow containers; a left-to-right track when it has the room (container query),
-// so one component serves the homepage, the case study and mobile.
 const readOnly = [
   { step: 'Scan', note: 'walks the folder; never follows symlinks out' },
   { step: 'Extract', note: 'reads text, scanned pages, archive listings' },
@@ -14,55 +12,31 @@ const after = [
 ];
 ---
 <figure class="flow">
-  <ol class="pipeline" role="list">
+  <ol role="list">
     <li class="group">
       <span class="tag">Read-only</span>
       <ol role="list">
-        {readOnly.map((s) => (<li class="step"><strong>{s.step}</strong><span>{s.note}</span></li>))}
+        {readOnly.map((s) => (<li><strong>{s.step}</strong><span>{s.note}</span></li>))}
       </ol>
     </li>
     <li class="gate"><strong>You approve</strong><span>nothing on disk changes before this</span></li>
-    <li class="group after">
-      <span class="tag">After approval</span>
-      <ol role="list">
-        {after.map((s) => (<li class="step"><strong>{s.step}</strong><span>{s.note}</span></li>))}
-      </ol>
-    </li>
+    {after.map((s) => (<li class="plain"><strong>{s.step}</strong><span>{s.note}</span></li>))}
   </ol>
   <figcaption>The pipeline from the siftr README: everything before your approval is read-only.</figcaption>
 </figure>
 
 <style>
-  .flow { margin: 0; container-type: inline-size; background: rgba(255,255,255,.72); border-radius: var(--radius-l); padding: clamp(22px, 3vw, 36px); }
+  .flow { margin: 0; background: rgba(255,255,255,.72); border-radius: var(--radius-l); padding: clamp(22px, 3vw, 36px); }
   ol { list-style: none; display: grid; gap: 10px; }
-  li { display: grid; gap: 2px; align-content: start; }
+  li { display: grid; gap: 2px; }
   strong { font-size: 16px; font-weight: 600; color: var(--ink); }
-  span { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
-  .group { border: 1px dashed rgba(53, 40, 122, .3); border-radius: 18px; padding: 14px 16px 16px; gap: 12px; }
-  .group.after { border-style: solid; border-color: rgba(53, 40, 122, .16); }
+  span { font-size: 14px; color: var(--ink-2); }
+  .group { border: 1px dashed rgba(53, 40, 122, .3); border-radius: 18px; padding: 14px 16px 16px; gap: 10px; }
   .group > ol { gap: 12px; }
   .tag { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--lilac-deep); }
   .gate { background: var(--lilac-deep); border-radius: 16px; padding: 14px 18px; }
   .gate strong, .gate span { color: #fff; }
   .gate span { opacity: .85; }
+  .plain { padding: 4px 18px; }
   figcaption { margin-top: 16px; font-size: 13px; color: var(--lilac-deep); }
-
-  /* Wide: one left-to-right track. A hairline with a dot marks each step; the approval gate sits between. */
-  @container (min-width: 960px) {
-    .pipeline { grid-template-columns: minmax(0, 4fr) minmax(0, 1.2fr) minmax(0, 2fr); align-items: stretch; gap: 14px; }
-    .group { padding: 16px 18px 20px; gap: 16px; align-content: start; }
-    .group > ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .group.after > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .step { position: relative; padding-top: 18px; gap: 4px; }
-    .step::before {
-      content: ''; position: absolute; left: 0; right: -18px; top: 3px;
-      height: 2px; border-radius: 1px; background: rgba(53, 40, 122, .16);
-    }
-    .step::after {
-      content: ''; position: absolute; left: 0; top: 0;
-      width: 8px; height: 8px; border-radius: 50%; background: var(--lilac-mid);
-    }
-    .step:last-child::before { right: 0; }
-    .gate { align-content: center; padding: 18px 20px; gap: 6px; }
-  }
 </style>
