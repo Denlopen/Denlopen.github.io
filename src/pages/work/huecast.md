@@ -34,11 +34,13 @@ My work is what connects them: the file format, the colour calibration and separ
 - **Nothing is offered until it is verified.** The rebuilt file's SHA-256 hash must match the one the sender sent.
 - **Real-phone testing.** Every real-phone transfer so far has passed that check. A full benchmark is still in progress, so speed figures will follow once it's done.
 
+## Try it
+
+Open [mannnfiqq.github.io/huecast](https://mannnfiqq.github.io/huecast/): *Send* on a computer, *Receive* on a phone. The code link below goes to the team repository; my mirror is [Denlopen/huecast](https://github.com/Denlopen/huecast).
+
+Code was written with an AI coding assistant under our direction; the idea, decisions and real-phone testing are the team's. Hackathon results are not out yet.
+
 ## What I took from it
 
 - **Measure the hardware, don't assume it.** Real cameras mix colours and overexpose bright white, so the receiver calibrates on every frame and the sender dims the white border.
 - **Verify at the end, not along the way.** One checksum on the finished file proves the whole chain worked.
-
-Code was written with an AI coding assistant under our direction; the idea, decisions and real-phone testing are the team's. Results of the hackathon are not out yet.
-
-**Try it:** [mannnfiqq.github.io/huecast](https://mannnfiqq.github.io/huecast/). Open *Send* on a computer and *Receive* on a phone. The link below goes to the team repository; my mirror is at [Denlopen/huecast](https://github.com/Denlopen/huecast).

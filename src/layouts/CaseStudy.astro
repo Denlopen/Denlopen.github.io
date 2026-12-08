@@ -69,6 +69,7 @@ const Visual = visuals[p.slug as keyof typeof visuals];
   .prose :global(h2:first-child) { margin-top: 0; }
   .prose :global(p), .prose :global(li) { font-size: 18px; line-height: 1.65; color: var(--ink-2); }
   .prose :global(p + p) { margin-top: 14px; }
+  .prose :global(:is(ul, ol, table) + p) { margin-top: 18px; }
   .prose :global(ul), .prose :global(ol) { margin: 14px 0 0 1.2em; display: grid; gap: 8px; }
   .prose :global(strong) { color: var(--ink); font-weight: 600; }
   .prose :global(code) { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .88em; background: var(--bg); color: var(--deep); padding: .1em .35em; border-radius: 6px; }
