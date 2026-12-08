@@ -1,0 +1,4 @@
+{
+  "prompt": "Not generated. Source: 24 consecutive frames read from the QR canvas of the live Huecast send page (mannnfiqq.github.io/huecast/send.html) in red + green + blue mode, 500 B per code, built-in sample text, 50% border cropped off. huecast-r/g/b.png are horizontal strips of those 24 frames (77x77 each), keeping only the red, green or blue channel (ImageMagick -channel ... -evaluate set 0). Adding the three channels reproduces each original frame exactly; the page's canvas adds them with 'lighter'.",
+  "createdAt": "2026-12-08T06:40:00.000Z"
+}
