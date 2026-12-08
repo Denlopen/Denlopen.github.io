@@ -140,7 +140,7 @@ const channels = [
   /* Labels sit under the three tile positions. */
   .labels { display: grid; grid-template-columns: repeat(3, 28%); justify-content: space-between; margin-top: 10px; }
   .lab { grid-row: 1; font-size: 14px; text-align: center; }
-  .lab.r { color: #b8322b; } .lab.g { color: #237a45; } .lab.b { color: #2f50b8; }
+  .lab.r { grid-column: 1; color: #b8322b; } .lab.g { grid-column: 2; color: #237a45; } .lab.b { grid-column: 3; color: #2f50b8; }
   .lab.all { grid-column: 1 / -1; font-weight: 600; color: var(--butter-deep); opacity: 0; }
 
   .note { margin-top: 24px; padding: 14px 16px; border-radius: 14px; background: rgba(90, 71, 11, .06); font-size: 14px; color: var(--ink-2); }
