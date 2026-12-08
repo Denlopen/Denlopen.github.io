@@ -1,0 +1,4 @@
+{
+  "prompt": "Not generated. Source: 24 consecutive frames read from the QR canvas of the live Huecast send page (mannnfiqq.github.io/huecast/send.html) in red + green + blue mode, 50% border, 500 B per code, sending the built-in sample text. Grey 50% border cropped off (code modules only). Encoded losslessly at 4 fps (the page itself runs at 10). huecast-r/g/b.webp are the same frames with one colour channel separated (ImageMagick -channel X -separate); the *-still.png files are frame 0.",
+  "createdAt": "2026-12-08T06:07:00.000Z"
+}

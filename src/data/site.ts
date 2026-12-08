@@ -16,7 +16,7 @@ export const person = {
 
 export const mailto = `mailto:${person.email}?subject=${encodeURIComponent('Internship enquiry')}`;
 
-export type Hue = 'mint' | 'peach' | 'lilac' | 'sky';
+export type Hue = 'mint' | 'peach' | 'lilac' | 'sky' | 'butter';
 
 export interface Project {
   slug: string;
@@ -83,6 +83,19 @@ export const projects: Project[] = [
     why: 'Verifying results before trusting them.',
     repo: 'https://github.com/Denlopen/l340-ai-node',
     stack: 'CUDA · llama.cpp · Linux · systemd · Python',
+  },
+  {
+    slug: 'huecast',
+    hue: 'butter',
+    name: 'Huecast',
+    claim: 'A file sent through light, checked on arrival.',
+    figure: '3',
+    figureLabel: 'QR codes in every frame, one per colour of light',
+    summary:
+      'Built in a team of 4 for the ILMUcode: Jom Bina Hackathon. A screen streams a file as colour QR codes and a phone camera rebuilds it, with no network or pairing. I built the engine on open-source QR and fountain-code libraries; a teammate designed the page.',
+    why: 'Nothing is accepted until its checksum matches.',
+    repo: 'https://github.com/mannnfiqq/huecast',
+    stack: 'JavaScript · WebAssembly · Web Workers · Web Crypto',
   },
 ];
 

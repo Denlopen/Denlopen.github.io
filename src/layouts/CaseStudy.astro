@@ -5,13 +5,14 @@ import FraudChart from '../components/FraudChart.astro';
 import CikguDemo from '../components/CikguDemo.astro';
 import SiftrFlow from '../components/SiftrFlow.astro';
 import SpeedChart from '../components/SpeedChart.astro';
+import HuecastCode from '../components/HuecastCode.astro';
 import { projects, mailto, person } from '../data/site';
 
 const { frontmatter } = Astro.props;
 const i = projects.findIndex((p) => p.slug === frontmatter.slug);
 const p = projects[i];
 const next = projects[(i + 1) % projects.length];
-const visuals = { 'fraud-detection': FraudChart, 'cikgu-pay': CikguDemo, siftr: SiftrFlow, 'llm-server': SpeedChart } as const;
+const visuals = { 'fraud-detection': FraudChart, 'cikgu-pay': CikguDemo, siftr: SiftrFlow, 'llm-server': SpeedChart, huecast: HuecastCode } as const;
 const Visual = visuals[p.slug as keyof typeof visuals];
 ---
 <Base title={`${p.name} · ${person.name}`} description={p.summary}>
@@ -49,6 +50,7 @@ const Visual = visuals[p.slug as keyof typeof visuals];
   .hue-lilac { --bg: var(--lilac); --deep: var(--lilac-deep); }
   .hue-sky { --bg: var(--sky); --deep: var(--sky-deep); }
   .hue-mint { --bg: var(--mint); --deep: var(--mint-deep); }
+  .hue-butter { --bg: var(--butter); --deep: var(--butter-deep); }
 
   .cs-head { background: var(--bg); padding: clamp(40px, 7vh, 72px) var(--pad-x) clamp(56px, 9vh, 96px); }
   .back { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--deep); }

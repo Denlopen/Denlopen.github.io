@@ -1,0 +1,59 @@
+---
+// Real frames from the Huecast sender in red + green + blue mode (see huecast-rgb.webp.json).
+// The r/g/b files are the same frames split into one colour channel each: what the receiver recovers.
+const channels = [
+  { key: 'r', name: 'Red', dot: '#e0574f' },
+  { key: 'g', name: 'Green', dot: '#3fa66a' },
+  { key: 'b', name: 'Blue', dot: '#4f74e0' },
+];
+---
+<figure class="split">
+  <figcaption class="title">One frame, three codes</figcaption>
+  <div class="row">
+    <div class="frame">
+      <picture>
+        <source srcset="/media/huecast-rgb-still.png" media="(prefers-reduced-motion: reduce)" />
+        <img src="/media/huecast-rgb.webp" width="77" height="77" loading="lazy" decoding="async"
+          alt="An animated Huecast frame: three QR codes drawn on top of each other, one in each of red, green and blue light." />
+      </picture>
+      <span class="label">On screen</span>
+    </div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <ul role="list" class="codes">
+      {channels.map((c) => (
+        <li>
+          <picture>
+            <source srcset={`/media/huecast-${c.key}-still.png`} media="(prefers-reduced-motion: reduce)" />
+            <img src={`/media/huecast-${c.key}.webp`} width="77" height="77" loading="lazy" decoding="async"
+              alt={`The ${c.name.toLowerCase()} channel on its own: a normal black-and-white QR code.`} />
+          </picture>
+          <span class="label"><i style={`background:${c.dot}`}></i>{c.name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="note"><strong>Checked:</strong> the rebuilt file is only offered once its SHA-256 hash matches the sender's.</div>
+  <p class="cap">Real frames from the sender, slowed to 4 a second. The phone splits each frame back into its three codes.</p>
+</figure>
+
+<style>
+  .split { margin: 0; background: rgba(255,255,255,.72); border-radius: var(--radius-l); padding: clamp(22px, 3vw, 36px); }
+  .title { font-size: 17px; font-weight: 600; color: var(--butter-deep); }
+  .row { display: grid; grid-template-columns: 1.35fr auto 3fr; align-items: center; gap: 14px; margin-top: 24px; }
+  .codes { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .frame, .codes li { display: grid; gap: 8px; }
+  picture { display: block; background: #fff; padding: 8%; border-radius: 10px; box-shadow: 0 0 0 1px rgba(90, 71, 11, .1); }
+  img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  .label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); }
+  .label i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .frame .label { font-weight: 600; color: var(--butter-deep); }
+  .arrow { font-size: 20px; color: var(--butter-deep); opacity: .6; padding-bottom: 26px; }
+  .note { margin-top: 24px; padding: 14px 16px; border-radius: 14px; background: rgba(90, 71, 11, .06); font-size: 14px; color: var(--ink-2); }
+  .note strong { color: var(--butter-deep); }
+  .cap { margin-top: 12px; font-size: 13px; color: var(--butter-deep); opacity: .85; }
+  @media (max-width: 520px) {
+    .row { grid-template-columns: 1fr; }
+    .frame { width: 60%; }
+    .arrow { transform: rotate(90deg); justify-self: start; padding: 0 0 0 12px; }
+  }
+</style>

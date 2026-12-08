@@ -5,6 +5,7 @@ import FraudChart from '../components/FraudChart.astro';
 import CikguDemo from '../components/CikguDemo.astro';
 import SiftrFlow from '../components/SiftrFlow.astro';
 import SpeedChart from '../components/SpeedChart.astro';
+import HuecastCode from '../components/HuecastCode.astro';
 import { person, mailto, projects, highlights, skills } from '../data/site';
 
 const visuals = {
@@ -12,6 +13,7 @@ const visuals = {
   'cikgu-pay': CikguDemo,
   siftr: SiftrFlow,
   'llm-server': SpeedChart,
+  huecast: HuecastCode,
 } as const;
 ---
 <Base home>
@@ -135,6 +137,7 @@ const visuals = {
   .hue-peach { --bg: var(--peach); --deep: var(--peach-deep); }
   .hue-lilac { --bg: var(--lilac); --deep: var(--lilac-deep); }
   .hue-sky { --bg: var(--sky); --deep: var(--sky-deep); }
+  .hue-butter { --bg: var(--butter); --deep: var(--butter-deep); }
   .project h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -0.035em; }
   .claim { margin-top: 10px; font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.3; color: var(--deep); font-weight: 500; letter-spacing: -0.01em; }
   .figure { margin-top: clamp(28px, 4vh, 44px); font-size: clamp(5rem, 11vw, 8.5rem); font-weight: 700; line-height: .85; letter-spacing: -0.04em; }
