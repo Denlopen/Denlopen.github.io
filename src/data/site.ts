@@ -28,6 +28,8 @@ export interface Project {
   summary: string;
   why: string;
   repo: string;
+  /** Private repo: show "code on request" instead of a link. */
+  repoPrivate?: boolean;
   stack: string;
 }
 
@@ -96,6 +98,20 @@ export const projects: Project[] = [
     why: 'Nothing is accepted until its checksum matches.',
     repo: 'https://github.com/mannnfiqq/huecast',
     stack: 'JavaScript · WebAssembly · Web Workers · Web Crypto',
+  },
+  {
+    slug: 'heygoo',
+    hue: 'peach',
+    name: 'heygoo',
+    claim: 'Use an AI chatbot without handing it personal data.',
+    figure: '7',
+    figureLabel: 'kinds of personal data swapped for placeholders before a prompt leaves the machine',
+    summary:
+      'A command-line tool that drives the Gemini web app through a browser, so scripts and AI agents can use it. Emails, phone numbers, IC numbers, card numbers, amounts, links and IP addresses are replaced locally, and the real values are put back into the reply on my machine. It also keeps Google accounts in separate profiles and spots usage limits and when they reset.',
+    why: 'Customer data stays inside, the way banks treat personal data.',
+    repo: 'https://github.com/Denlopen/heygoo',
+    repoPrivate: true,
+    stack: 'Python · Playwright · regex',
   },
 ];
 

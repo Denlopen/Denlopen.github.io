@@ -6,13 +6,14 @@ import CikguDemo from '../components/CikguDemo.astro';
 import SiftrFlow from '../components/SiftrFlow.astro';
 import SpeedChart from '../components/SpeedChart.astro';
 import HuecastCode from '../components/HuecastCode.astro';
+import HeygooRedact from '../components/HeygooRedact.astro';
 import { projects, mailto, person } from '../data/site';
 
 const { frontmatter } = Astro.props;
 const i = projects.findIndex((p) => p.slug === frontmatter.slug);
 const p = projects[i];
 const next = projects[(i + 1) % projects.length];
-const visuals = { 'fraud-detection': FraudChart, 'cikgu-pay': CikguDemo, siftr: SiftrFlow, 'llm-server': SpeedChart, huecast: HuecastCode } as const;
+const visuals = { 'fraud-detection': FraudChart, 'cikgu-pay': CikguDemo, siftr: SiftrFlow, 'llm-server': SpeedChart, huecast: HuecastCode, heygoo: HeygooRedact } as const;
 const Visual = visuals[p.slug as keyof typeof visuals];
 ---
 <Base title={`${p.name} · ${person.name}`} description={p.summary}>
@@ -30,7 +31,9 @@ const Visual = visuals[p.slug as keyof typeof visuals];
     </header>
     <div class="prose">
       <slot />
-      <p class="repo"><a class="btn" href={p.repo}>View the code on GitHub<Icon name="external" /></a></p>
+      {p.repoPrivate
+        ? <p class="repo"><a class="btn" href={`${mailto.split('?')[0]}?subject=${encodeURIComponent(`Code walkthrough: ${p.name}`)}`}><Icon name="mail" />Private repo · ask for a walkthrough</a></p>
+        : <p class="repo"><a class="btn" href={p.repo}>View the code on GitHub<Icon name="external" /></a></p>}
     </div>
     <nav class="next" aria-label="Next project">
       <a href={`/work/${next.slug}/`} class={`next-card hue-${next.hue}`}>

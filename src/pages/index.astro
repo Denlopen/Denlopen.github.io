@@ -6,6 +6,7 @@ import CikguDemo from '../components/CikguDemo.astro';
 import SiftrFlow from '../components/SiftrFlow.astro';
 import SpeedChart from '../components/SpeedChart.astro';
 import HuecastCode from '../components/HuecastCode.astro';
+import HeygooRedact from '../components/HeygooRedact.astro';
 import { person, mailto, projects, highlights, skills } from '../data/site';
 
 const visuals = {
@@ -14,6 +15,7 @@ const visuals = {
   siftr: SiftrFlow,
   'llm-server': SpeedChart,
   huecast: HuecastCode,
+  heygoo: HeygooRedact,
 } as const;
 ---
 <Base home>
@@ -46,7 +48,9 @@ const visuals = {
             <p class="why"><strong>Why it matters:</strong> {p.why}</p>
             <p class="links">
               <a class="text-link" href={`/work/${p.slug}/`}>Read the case study<Icon name="chevron" /></a>
-              <a class="text-link" href={p.repo}>Code on GitHub<Icon name="external" /></a>
+              {p.repoPrivate
+                ? <span class="private">Private repo · code on request</span>
+                : <a class="text-link" href={p.repo}>Code on GitHub<Icon name="external" /></a>}
             </p>
           </div>
           <div class="visual"><Visual /></div>
@@ -146,6 +150,7 @@ const visuals = {
   .why { margin-top: 16px; max-width: 52ch; font-size: 16px; color: var(--deep); }
   .why strong { font-weight: 600; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; }
+  .links .private { font-size: 16px; color: var(--deep); }
 
   /* About */
   .about { padding: clamp(88px, 13vh, 144px) var(--pad-x) clamp(72px, 10vh, 120px); }

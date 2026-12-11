@@ -1,0 +1,46 @@
+---
+// A real heygoo round trip (Temporary Chat + --redact), run on made-up data.
+// "Sent" is the exact sent_prompt from the --json output; "Reply" is the restored response.
+const typed = [
+  { t: 'Draft a one-sentence fee reminder to ' },
+  { t: 'Aishah binti Kamal', k: 'NAME_1' },
+  { t: ' (' },
+  { t: 'aishah.k@example.com', k: 'EMAIL_1' },
+  { t: ', ' },
+  { t: '012-345 6789', k: 'PHONE_1' },
+  { t: ') that ' },
+  { t: 'RM 240.00', k: 'AMOUNT_1' },
+  { t: ' for November is due.' },
+];
+---
+<figure class="rt">
+  <ol role="list">
+    <li>
+      <span class="tag">1 · You type</span>
+      <p>{typed.map((s) => (s.k ? <mark>{s.t}</mark> : s.t))}</p>
+    </li>
+    <li class="sent">
+      <span class="tag">2 · What Google receives</span>
+      <p>{typed.map((s) => (s.k ? <code>[{s.k}]</code> : s.t))}</p>
+    </li>
+    <li>
+      <span class="tag">3 · Reply, restored on your machine</span>
+      <p>Hi <mark>Aishah binti Kamal</mark>, this is a friendly reminder that your November fee of <mark>RM 240.00</mark> is now due, and you can reach us at <mark>aishah.k@example.com</mark> or <mark>012-345 6789</mark> if you have any questions.</p>
+    </li>
+  </ol>
+  <figcaption>A real run in Temporary Chat with made-up details. Names are added to a private list; the rest are found automatically.</figcaption>
+</figure>
+
+<style>
+  .rt { margin: 0; background: rgba(255,255,255,.72); border-radius: var(--radius-l); padding: clamp(22px, 3vw, 36px); }
+  ol { list-style: none; display: grid; gap: 12px; }
+  li { display: grid; gap: 6px; padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .tag { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--peach-deep); }
+  p { font-size: 15px; line-height: 1.55; color: var(--ink); }
+  mark { background: var(--peach); color: var(--peach-deep); border-radius: 5px; padding: 0 3px; }
+  .sent { background: var(--peach-deep); box-shadow: none; }
+  .sent .tag { color: #fff; opacity: .8; }
+  .sent p { color: #fff; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; background: rgba(255,255,255,.16); border-radius: 5px; padding: 1px 4px; }
+  figcaption { margin-top: 16px; font-size: 13px; color: var(--peach-deep); }
+</style>
