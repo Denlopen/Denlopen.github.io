@@ -32,7 +32,7 @@ Every feature was checked against the live site before I called it done, includi
 
 ## Limits, honestly
 
-- heygoo automates a website rather than an official API, which Google's terms don't allow, so it is a personal tool and the code is kept private. I'm happy to walk through it.
+- heygoo drives the consumer Gemini website rather than an official API, so it stays a personal tool on my own account and the code is private. I'm happy to walk through it.
 - Redaction can't help when the answer depends on the secret itself, and it doesn't cover attached files.
 - When Google changes the page, the selectors need updating.
 
