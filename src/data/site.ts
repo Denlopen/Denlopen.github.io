@@ -30,6 +30,8 @@ export interface Project {
   repo: string;
   /** Private repo: show "code on request" instead of a link. */
   repoPrivate?: boolean;
+  /** Data and code not public under project terms: no repo CTA at all. */
+  repoConfidential?: boolean;
   stack: string;
 }
 
@@ -85,6 +87,20 @@ export const projects: Project[] = [
     why: 'Verifying results before trusting them.',
     repo: 'https://github.com/Denlopen/l340-ai-node',
     stack: 'CUDA · llama.cpp · Linux · systemd · Python',
+  },
+  {
+    slug: 'corpus-pipeline',
+    hue: 'mint',
+    name: 'WaRiSAN Melayu corpus',
+    claim: 'Training data you can trace back to the source.',
+    figure: '37,399',
+    figureLabel: 'corpus rows re-derived from the raw files and matched exactly',
+    summary:
+      'Cleaned and labeled the DBP magazine corpus for WaRiSAN Melayu, the UKM-led national Malay-language LLM project: strip page markers, normalize text, tag every row, export article-level training data. Every row was re-derived from the raw sources and compared — all matched, metadata unchanged.',
+    why: 'A model is only as good as its data; verified inputs are the basis of trust.',
+    repo: '',
+    repoConfidential: true,
+    stack: 'Python · JSONL · data QA',
   },
   {
     slug: 'huecast',

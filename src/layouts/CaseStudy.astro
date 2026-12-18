@@ -7,13 +7,14 @@ import SiftrFlow from '../components/SiftrFlow.astro';
 import SpeedChart from '../components/SpeedChart.astro';
 import HuecastCode from '../components/HuecastCode.astro';
 import HeygooRedact from '../components/HeygooRedact.astro';
+import CorpusPipeline from '../components/CorpusPipeline.astro';
 import { projects, mailto, person } from '../data/site';
 
 const { frontmatter } = Astro.props;
 const i = projects.findIndex((p) => p.slug === frontmatter.slug);
 const p = projects[i];
 const next = projects[(i + 1) % projects.length];
-const visuals = { 'fraud-detection': FraudChart, 'cikgu-pay': CikguDemo, siftr: SiftrFlow, 'llm-server': SpeedChart, huecast: HuecastCode, heygoo: HeygooRedact } as const;
+const visuals = { 'fraud-detection': FraudChart, 'cikgu-pay': CikguDemo, siftr: SiftrFlow, 'llm-server': SpeedChart, huecast: HuecastCode, heygoo: HeygooRedact, 'corpus-pipeline': CorpusPipeline } as const;
 const Visual = visuals[p.slug as keyof typeof visuals];
 ---
 <Base title={`${p.name} · ${person.name}`} description={p.summary}>
@@ -31,9 +32,11 @@ const Visual = visuals[p.slug as keyof typeof visuals];
     </header>
     <div class="prose">
       <slot />
-      {p.repoPrivate
-        ? <p class="repo"><a class="btn" href={`${mailto.split('?')[0]}?subject=${encodeURIComponent(`Code walkthrough: ${p.name}`)}`}><Icon name="mail" />Private repo · ask for a walkthrough</a></p>
-        : <p class="repo"><a class="btn" href={p.repo}>View the code on GitHub<Icon name="external" /></a></p>}
+      {p.repoConfidential
+        ? <p class="repo muted">Data and code are not public under the project's terms.</p>
+        : p.repoPrivate
+          ? <p class="repo"><a class="btn" href={`${mailto.split('?')[0]}?subject=${encodeURIComponent(`Code walkthrough: ${p.name}`)}`}><Icon name="mail" />Private repo · ask for a walkthrough</a></p>
+          : <p class="repo"><a class="btn" href={p.repo}>View the code on GitHub<Icon name="external" /></a></p>}
     </div>
     <nav class="next" aria-label="Next project">
       <a href={`/work/${next.slug}/`} class={`next-card hue-${next.hue}`}>
@@ -82,6 +85,7 @@ const Visual = visuals[p.slug as keyof typeof visuals];
   .prose :global(td strong) { color: var(--ink); }
   .prose :global(a:not(.btn)) { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
   .repo { margin-top: 48px !important; }
+  .repo.muted { color: var(--muted); font-size: 16px; }
 
   .next { padding: 0 var(--pad-x) clamp(72px, 10vh, 112px); max-width: 1100px; margin: 0 auto; }
   .next-card { position: relative; display: grid; gap: 6px; padding: clamp(28px, 4vw, 44px); border-radius: var(--radius-l); background: var(--bg); transition: transform .3s var(--ease-out); }

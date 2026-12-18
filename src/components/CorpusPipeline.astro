@@ -1,0 +1,27 @@
+---
+// The corpus pipeline: raw magazine files in, verified article-level data out.
+const stages = [
+  { step: 'Raw corpus', note: '71 magazine sources, one year' },
+  { step: 'Clean & label', note: 'strip page markers, normalize text, tag each row' },
+  { step: 'Human review', note: 'verdicts on flagged titles, bylines, signatures' },
+];
+---
+<figure class="flow">
+  <ol role="list">
+    {stages.map((s) => (<li><strong>{s.step}</strong><span>{s.note}</span></li>))}
+    <li class="gate"><strong>Verified export</strong><span>every row re-derived from the raw sources and matched</span></li>
+  </ol>
+  <figcaption>Each stage is checked against the raw files before the next one runs.</figcaption>
+</figure>
+
+<style>
+  .flow { margin: 0; background: rgba(255,255,255,.72); border-radius: var(--radius-l); padding: clamp(22px, 3vw, 36px); }
+  ol { list-style: none; display: grid; gap: 10px; }
+  li { display: grid; gap: 2px; padding: 4px 0; }
+  strong { font-size: 16px; font-weight: 600; color: var(--ink); }
+  span { font-size: 14px; color: var(--ink-2); }
+  .gate { background: var(--mint-deep); border-radius: 16px; padding: 14px 18px; margin-top: 6px; }
+  .gate strong, .gate span { color: #fff; }
+  .gate span { opacity: .85; }
+  figcaption { margin-top: 16px; font-size: 13px; color: var(--mint-deep); }
+</style>
