@@ -2,7 +2,7 @@
 
 Personal portfolio of Ahmad Danish Farhan: Computer Science (Data Science) at UKM, machine learning for fraud detection, tested software.
 
-Live: https://denlopen.github.io
+Live: https://danishfarhan.dev
 
 Built with [Astro](https://astro.build), deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 

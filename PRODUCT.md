@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (static output), deployed to GitHub Pages at `denlopen.github.io`. Case studies authored as Markdown content.
+Astro (static output), deployed to GitHub Pages at `danishfarhan.dev` (custom domain). Case studies authored as Markdown content.
 
 ## Users
 
